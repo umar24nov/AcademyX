@@ -329,7 +329,7 @@ function CreateCourseModal({
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="ev">Dr. Ayesha Ansari</SelectItem>
+                  <SelectItem value="ev">Amir Humza</SelectItem>
                   <SelectItem value="mt">Prof. Arjun Nair</SelectItem>
                   <SelectItem value="sc">Dr. Kavya Reddy</SelectItem>
                 </SelectContent>

@@ -97,7 +97,7 @@ export default function RegisterPage() {
             </div>
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="name" className="text-on-surface">Full name</Label>
-              <Input id="name" name="name" placeholder="Arif Hussain" required />
+              <Input id="name" name="name" placeholder="Mohd Umar" required />
             </div>
             <div className="flex flex-col gap-1.5">
               <Label htmlFor="email" className="text-on-surface">Work email</Label>

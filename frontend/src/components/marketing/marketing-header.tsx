@@ -15,7 +15,7 @@ import { BrandLogo } from "@/components/layout/brand-logo";
 const links = [
   { label: "Features", href: "/#features" },
   { label: "Pricing", href: "/#pricing" },
-  { label: "Testimonials", href: "/testimonials" },
+  { label: "Our team", href: "/testimonials" },
   { label: "FAQ", href: "/faq" },
 ];
 

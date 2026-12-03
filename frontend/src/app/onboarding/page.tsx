@@ -266,7 +266,7 @@ function ProfileStep({ state, busy, setBusy, onSaved, toast }: StepProps & { sta
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="flex flex-col gap-1.5">
           <Label className="text-on-surface">Phone</Label>
-          <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 98765 43210" />
+          <Input value={phone} onChange={(e) => setPhone(e.target.value)} placeholder="+91 8273306126" />
         </div>
         <div className="flex flex-col gap-1.5">
           <Label className="text-on-surface">Contact email</Label>
@@ -327,7 +327,7 @@ function TeacherStep({ busy, setBusy, onSaved, toast }: StepProps) {
       </div>
       <div className="flex flex-col gap-1.5">
         <Label className="text-on-surface">Full name</Label>
-        <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Dr. Ayesha Ansari" required />
+        <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Amir Humza" required />
       </div>
       <div className="flex flex-col gap-1.5">
         <Label className="text-on-surface">Email</Label>
@@ -548,7 +548,7 @@ function StudentStep({ busy, setBusy, onSaved, toast }: StepProps) {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div className="flex flex-col gap-1.5">
           <Label className="text-on-surface">Full name</Label>
-          <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Ayesha Khan" required />
+          <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="Faraz" required />
         </div>
         <div className="flex flex-col gap-1.5">
           <Label className="text-on-surface">Email</Label>
@@ -579,7 +579,7 @@ function StudentStep({ busy, setBusy, onSaved, toast }: StepProps) {
         </div>
         <div className="flex flex-col gap-1.5">
           <Label className="text-on-surface">Guardian phone</Label>
-          <Input value={guardianPhone} onChange={(e) => setGuardianPhone(e.target.value)} placeholder="+91 98765 43210" />
+          <Input value={guardianPhone} onChange={(e) => setGuardianPhone(e.target.value)} placeholder="+91 8273306126" />
         </div>
       </div>
       <p className="text-xs text-text-muted bg-surface-container-low rounded-lg p-3">

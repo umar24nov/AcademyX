@@ -100,15 +100,24 @@ async function upsertStudentProfile(
   batchId: string | null,
   s: StudentSeed,
 ) {
+  const admissionNo = `ADM-2026-${s.rollNumber.split("-").pop()}`;
   return prisma.studentProfile.upsert({
     where: { userId },
-    update: { batchId },
+    update: {
+      batchId,
+      rollNumber: s.rollNumber,
+      admissionNo,
+      guardianName: s.guardianName,
+      guardianPhone: s.guardianPhone,
+      dateOfBirth: s.dob,
+      address: s.address,
+    },
     create: {
       userId,
       instituteId,
       batchId,
       rollNumber: s.rollNumber,
-      admissionNo: `ADM-2026-${s.rollNumber.split("-").pop()}`,
+      admissionNo,
       guardianName: s.guardianName,
       guardianPhone: s.guardianPhone,
       dateOfBirth: s.dob,
@@ -167,9 +176,33 @@ interface InstituteSeedConfig {
 async function seedInstitute(cfg: InstituteSeedConfig) {
   const passwordHash = await hashPassword(PASSWORD);
 
+  const branding = {
+    primaryColor: cfg.primaryColor,
+    accentColor: cfg.accentColor,
+    logoText: cfg.name
+      .split(" ")
+      .map((w) => w[0])
+      .slice(0, 2)
+      .join("")
+      .toUpperCase(),
+  };
+
   const institute = await prisma.institute.upsert({
     where: { slug: cfg.slug },
-    update: {},
+    update: {
+      name: cfg.name,
+      contactEmail: cfg.contactEmail,
+      phone: cfg.phone,
+      address: cfg.address,
+      about: cfg.about,
+      plan: cfg.plan,
+      status: cfg.status,
+      academicYear: "2026-27",
+      gradingSystem: "percentage",
+      passingMarks: 40,
+      attendanceThreshold: 75,
+      branding,
+    },
     create: {
       name: cfg.name,
       slug: cfg.slug,
@@ -183,16 +216,7 @@ async function seedInstitute(cfg: InstituteSeedConfig) {
       gradingSystem: "percentage",
       passingMarks: 40,
       attendanceThreshold: 75,
-      branding: {
-        primaryColor: cfg.primaryColor,
-        accentColor: cfg.accentColor,
-        logoText: cfg.name
-          .split(" ")
-          .map((w) => w[0])
-          .slice(0, 2)
-          .join("")
-          .toUpperCase(),
-      },
+      branding,
     },
   });
 
@@ -311,7 +335,7 @@ async function main() {
   }
 
   // ---- Super admin ----
-  await upsertUser("super@zenrix.app", "Super Admin", Role.SUPER_ADMIN, null, passwordHash);
+  await upsertUser("super@zenrix.app", "Mohd Umar", Role.SUPER_ADMIN, null, passwordHash);
   console.log("✓ Super admin: super@zenrix.app");
 
   // =========================================================================
@@ -347,33 +371,33 @@ async function main() {
   const sunrise = await seedInstitute({
     slug: "sunrise",
     name: "Sunrise Academy",
-    contactEmail: "admin@zenrix.app",
-    phone: "+91 98765 43210",
-    address: "Begumpet, Hyderabad, Telangana 500016",
+    contactEmail: "umar24nov@gmail.com",
+    phone: "+91 8273306126",
+    address: "Roorkee, Uttarakhand 247667",
     about: "Premier JEE & NEET coaching centre with small batches and daily doubt sessions.",
     plan: InstitutePlan.PRO,
     status: InstituteStatus.ACTIVE,
     primaryColor: "#6366f1",
     accentColor: "#37cd8f",
-    admin: { name: "Mohammed Arif Hussain", email: "admin@zenrix.app" },
+    admin: { name: "Abdul Malik", email: "admin@zenrix.app" },
     teachers: [
-      teacher("Dr. Ayesha Ansari", "teacher@zenrix.app", "EMP-001", "Physics", "PhD, Physics", "Rotational Mechanics"),
+      teacher("Amir Humza", "teacher@zenrix.app", "EMP-001", "Physics", "PhD, Physics", "Rotational Mechanics"),
       teacher("Prof. Arjun Nair", "arjun.nair@zenrix.app", "EMP-002", "Mathematics", "MSc, Mathematics", "Calculus & Algebra"),
       teacher("Dr. Kavya Reddy", "kavya.reddy@zenrix.app", "EMP-003", "Chemistry", "PhD, Chemistry", "Organic Chemistry"),
     ],
     students: [
-      student("Ayesha Khan", "student@zenrix.app", "ZX-2026-001", "Imran Khan", "+91 99887 76651", "2008-06-15", "Secunderabad, Hyderabad"),
-      student("Mohammed Imran", "mohammed.imran@zenrix.app", "ZX-2026-002", "Naseer Imran", "+91 99887 76652", "2008-02-09", "Kukatpally, Hyderabad"),
-      student("Aisha Siddiqui", "aisha.siddiqui@zenrix.app", "ZX-2026-003", "Faisal Siddiqui", "+91 99887 76653", "2008-11-22", "Banjara Hills, Hyderabad"),
-      student("Rohan Sharma", "rohan.sharma@zenrix.app", "ZX-2026-004", "Pradeep Sharma", "+91 99887 76654", "2008-04-18", "Ameerpet, Hyderabad"),
-      student("Priya Patel", "priya.patel@zenrix.app", "ZX-2026-005", "Rajesh Patel", "+91 99887 76655", "2008-09-03", "Madhapur, Hyderabad"),
-      student("Rahul Verma", "rahul.verma@zenrix.app", "ZX-2026-006", "Sunil Verma", "+91 99887 76656", "2008-01-27", "Gachibowli, Hyderabad"),
-      student("Fatima Sheikh", "fatima.sheikh@zenrix.app", "ZX-2026-007", "Yusuf Sheikh", "+91 99887 76657", "2008-07-12", "Charminar, Hyderabad"),
-      student("Aditya Gupta", "aditya.gupta@zenrix.app", "ZX-2026-008", "Manoj Gupta", "+91 99887 76658", "2008-03-30", "Kavuri Hills, Hyderabad"),
-      student("Zainab Ansari", "zainab.ansari@zenrix.app", "ZX-2026-009", "Rashid Ansari", "+91 99887 76659", "2008-12-08", "Tolichowki, Hyderabad"),
-      student("Kabir Singh", "kabir.singh@zenrix.app", "ZX-2026-010", "Gurpreet Singh", "+91 99887 76660", "2008-05-25", "Attapur, Hyderabad"),
-      student("Neha Reddy", "neha.reddy@zenrix.app", "ZX-2026-011", "Srinivas Reddy", "+91 99887 76661", "2008-10-14", "Manikonda, Hyderabad"),
-      student("Irfan Qureshi", "irfan.qureshi@zenrix.app", "ZX-2026-012", "Salim Qureshi", "+91 99887 76662", "2008-08-21", "Mehdipatnam, Hyderabad"),
+      student("Faraz", "student@zenrix.app", "ZX-2026-001", "Imran Khan", "+91 99887 76651", "2008-06-15", "Civil Lines, Roorkee"),
+      student("Mohammed Imran", "mohammed.imran@zenrix.app", "ZX-2026-002", "Naseer Imran", "+91 99887 76652", "2008-02-09", "Ramnagar, Roorkee"),
+      student("Aisha Siddiqui", "aisha.siddiqui@zenrix.app", "ZX-2026-003", "Faisal Siddiqui", "+91 99887 76653", "2008-11-22", "Jwalapur, Roorkee"),
+      student("Rohan Sharma", "rohan.sharma@zenrix.app", "ZX-2026-004", "Pradeep Sharma", "+91 99887 76654", "2008-04-18", "Ganeshpur, Roorkee"),
+      student("Priya Patel", "priya.patel@zenrix.app", "ZX-2026-005", "Rajesh Patel", "+91 99887 76655", "2008-09-03", "Salempur, Roorkee"),
+      student("Rahul Verma", "rahul.verma@zenrix.app", "ZX-2026-006", "Sunil Verma", "+91 99887 76656", "2008-01-27", "Bhagwanpur, Roorkee"),
+      student("Fatima Sheikh", "fatima.sheikh@zenrix.app", "ZX-2026-007", "Yusuf Sheikh", "+91 99887 76657", "2008-07-12", "Purani Tehsil, Roorkee"),
+      student("Aditya Gupta", "aditya.gupta@zenrix.app", "ZX-2026-008", "Manoj Gupta", "+91 99887 76658", "2008-03-30", "Haridwar Road, Roorkee"),
+      student("Zainab Ansari", "zainab.ansari@zenrix.app", "ZX-2026-009", "Rashid Ansari", "+91 99887 76659", "2008-12-08", "Manglaur, Roorkee"),
+      student("Kabir Singh", "kabir.singh@zenrix.app", "ZX-2026-010", "Gurpreet Singh", "+91 99887 76660", "2008-05-25", "IIT Roorkee Campus, Roorkee"),
+      student("Neha Reddy", "neha.reddy@zenrix.app", "ZX-2026-011", "Srinivas Reddy", "+91 99887 76661", "2008-10-14", "Chhutmalpur, Roorkee"),
+      student("Irfan Qureshi", "irfan.qureshi@zenrix.app", "ZX-2026-012", "Salim Qureshi", "+91 99887 76662", "2008-08-21", "Laksar, Roorkee"),
     ],
     batchId: "seed_batch_sunrise_01",
     batchName: "JEE Advanced 2027 – Batch A",

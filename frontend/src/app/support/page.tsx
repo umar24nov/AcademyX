@@ -60,8 +60,8 @@ export default function SupportPage() {
               <div className="p-4 rounded-lg bg-surface-container-high mt-4">
                 <p className="text-sm font-medium text-on-surface mb-1">Talk to a human</p>
                 <p className="text-xs text-text-muted">
-                  Email <a href="mailto:support@zenrix.app" className="text-primary underline underline-offset-2">support@zenrix.app</a>{" "}
-                  or call +1 (555) 000-0000 (Mon–Fri, 9am–6pm).
+                  Email <a href="mailto:umar24nov@gmail.com" className="text-primary underline underline-offset-2">umar24nov@gmail.com</a>{" "}
+                  or call +91 8273306126 (Mon–Sat, 9am–6pm).
                 </p>
               </div>
             </CardContent>

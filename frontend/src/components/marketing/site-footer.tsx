@@ -18,7 +18,7 @@ import { BrandLogo } from "@/components/layout/brand-logo";
 const productLinks = [
   { label: "Features", href: "/#features" },
   { label: "Pricing", href: "/#pricing" },
-  { label: "Testimonials", href: "/testimonials" },
+  { label: "Our team", href: "/testimonials" },
   { label: "FAQ", href: "/faq" },
   { label: "Sign in", href: "/login" },
   { label: "Create an institute", href: "/register" },
@@ -136,15 +136,15 @@ export function SiteFooter() {
             <ul className="mt-5 space-y-2.5 text-sm text-text-muted">
               <li className="flex items-center gap-2">
                 <MapPin className="h-4 w-4 text-primary shrink-0" />
-                Begumpet, Hyderabad, Telangana, India
+                Roorkee, Uttarakhand, India
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="h-4 w-4 text-primary shrink-0" />
-                +91 98765 43210
+                +91 8273306126
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="h-4 w-4 text-primary shrink-0" />
-                hello@zenrix.app
+                umar24nov@gmail.com
               </li>
             </ul>
           </div>

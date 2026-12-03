@@ -1006,7 +1006,7 @@ export const mockStudentDashboardData: StudentDashboardData = {
   ],
   nextClass: {
     title: "Introduction to UI Design Systems",
-    meta: "WEB-W1 • Dr. Kavya Reddy • 2:00 PM",
+    meta: "WEB-W1 • Amir Humza • 2:00 PM",
     time: "LIVE TODAY",
   },
   assignments: [
@@ -1179,7 +1179,7 @@ function teacherClassRow(c: NonNullable<ApiTeacherDashboard["nextClass"]>, next:
 }
 
 export const mockTeacherDashboardData: TeacherDashboardData = {
-  name: "Prof. Imtiaz Ahmed",
+  name: "Amir Humza",
   stats: { classesToday: 3, ungradedAssignments: 12, students: 96, attendanceRate: 94 },
   weeklyPerformance: [40, 65, 55, 80, 72, 90, 45],
   attendanceToday: { present: 42, total: 45, rate: 94 },
@@ -1611,9 +1611,9 @@ export const mockInstituteProfile: InstituteProfile = {
   id: "ins_001",
   name: "Sunrise Academy",
   slug: "sunrise",
-  contactEmail: "contact@zenrix.app",
-  phone: "+91 98765 43210",
-  address: "221B, Tech Park, Bangalore",
+  contactEmail: "umar24nov@gmail.com",
+  phone: "+91 8273306126",
+  address: "Roorkee, Uttarakhand 247667",
   about: "Leading institute for engineering and computer science education.",
   gradingSystem: "percentage",
   passingMarks: 40,
@@ -1713,7 +1713,7 @@ export const mockLiveClassDetailData: LiveClassDetailData = {
   title: "Introduction to UI Design Systems",
   course: "Mastering the Modern Toolchain",
   batch: "WEB-W1",
-  teacher: "Dr. Kavya Reddy",
+  teacher: "Amir Humza",
   status: "Live",
   startsIn: "14m",
   location: "Main Lecture Hall A2",
@@ -1832,7 +1832,7 @@ export const mockBatchDetailData: BatchDetailData = {
   name: "Advanced AI - Night Shift",
   code: "AI-N1",
   course: "Foundations of Neural Networks",
-  teacher: "Prof. Arjun Nair",
+  teacher: "Amir Humza",
   status: "Active",
   schedule: "Mon, Wed, Fri • 7:00 PM - 9:00 PM",
   startDate: "2024-04-01",
@@ -1842,7 +1842,7 @@ export const mockBatchDetailData: BatchDetailData = {
   exams: 4,
   assignments: 6,
   students: [
-    { id: "stu_001", name: "Ayesha Khan", rollNumber: "ZX-2026-001", email: "ayesha.khan@zenrix.app", attendanceRate: 95, status: "Active" },
+    { id: "stu_001", name: "Faraz", rollNumber: "ZX-2026-001", email: "student@zenrix.app", attendanceRate: 95, status: "Active" },
     { id: "stu_002", name: "Mohammed Imran", rollNumber: "ZX-2026-002", email: "mohammed.imran@zenrix.app", attendanceRate: 88, status: "Active" },
     { id: "stu_003", name: "Aisha Siddiqui", rollNumber: "ZX-2026-003", email: "aisha.siddiqui@zenrix.app", attendanceRate: 91, status: "Active" },
     { id: "stu_004", name: "Rohan Sharma", rollNumber: "ZX-2026-004", email: "rohan.sharma@zenrix.app", attendanceRate: 79, status: "Active" },
